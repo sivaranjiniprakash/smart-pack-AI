@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Project Wizard – Smart Pack AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body data-page="wizard">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navbar -->
+  <nav class="navbar sp-navbar sticky-top" aria-label="Application header">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-secondary d-lg-none btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a class="sp-brand" href="index.html">
+          <span class="sp-brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </span>
+          <span>Smart Pack AI</span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge-sp-green d-none d-sm-inline-block" id="draft-status-badge">Draft ready</span>
+        <a href="dashboard.html" class="btn btn-sp-outline btn-sm">Back to dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-heading" id="mobileSidebarLabel">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-2" data-sidebar-mount></div>
+  </div>
+
+  <div class="sp-app-shell">
+    <aside class="sp-sidebar" aria-label="Sidebar navigation" data-sidebar-mount></aside>
+
+    <main id="main-content" class="sp-main">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <div>
+          <h1 class="h3 mb-1">New Packaging Project</h1>
+          <p class="text-muted mb-0">Follow the six steps below to design, size, preview, and estimate your packaging.</p>
+        </div>
+        <button type="button" class="btn btn-sp-outline btn-sm" id="load-sample-btn">Load Honey Jar example</button>
+      </div>
+
+      <!-- Six-Step Progress Bar (SRS Section 4.1) -->
+      <nav class="sp-wizard-steps" aria-label="Project wizard steps">
+        <button type="button" class="sp-step-btn active" data-step="1" aria-current="step">
+          <span class="sp-step-num">1</span><span>Details</span>
+        </button>
+        <button type="button" class="sp-step-btn" data-step="2">
+          <span class="sp-step-num">2</span><span>Material</span>
+        </button>
+        <button type="button" class="sp-step-btn" data-step="3">
+          <span class="sp-step-num">3</span><span>Box Size</span>
+        </button>
+        <button type="button" class="sp-step-btn" data-step="4">
+          <span class="sp-step-num">4</span><span>AI Design</span>
+        </button>
+        <button type="button" class="sp-step-btn" data-step="5">
+          <span class="sp-step-num">5</span><span>3D Preview</span>
+        </button>
+        <button type="button" class="sp-step-btn" data-step="6">
+          <span class="sp-step-num">6</span><span>Cost &amp; Export</span>
+        </button>
+      </nav>
+
+      <!-- ================================================================
+           STEP 1 · PRODUCT DETAILS (Phase 2 — UI-04, FR-14 to FR-18)
+           ================================================================ -->
+      <section class="sp-card" data-step-panel="1" aria-labelledby="step1-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 mb-1" id="step1-heading">Step 1 · Product Details</h2>
+            <p class="text-muted small mb-0">Required fields are marked with <span class="text-danger">*</span>. Values are validated and auto-saved as a draft.</p>
+          </div>
+          <button type="button" class="btn btn-link btn-sm text-danger p-0" id="clear-draft-btn">Clear form</button>
+        </div>
+
+        <form id="product-form" novalidate>
+          <div id="product-form-summary" class="alert alert-danger py-2 small d-none" role="alert"></div>
+
+          <div class="row g-3">
+            <!-- Product Name -->
+            <div class="col-md-7">
+              <label for="prod-name" class="form-label fw-medium">Product name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="prod-name" name="name" maxlength="60" placeholder="e.g. Organic Honey Jar" required />
+              <div class="form-text">2 to 60 characters.</div>
+              <div class="invalid-feedback" id="err-name"></div>
+            </div>
+
+            <!-- Category -->
+            <div class="col-md-5">
+              <label for="prod-category" class="form-label fw-medium">Category <span class="text-danger">*</span></label>
+              <select class="form-select" id="prod-category" name="category" required>
+                <option value="">Select a category...</option>
+                <option value="food">Food &amp; Beverages</option>
+                <option value="cosmetics">Cosmetics &amp; Personal Care</option>
+                <option value="electronics">Electronics &amp; Gadgets</option>
+                <option value="clothing">Clothing &amp; Apparel</option>
+                <option value="home">Home &amp; Living</option>
+                <option value="other">Other</option>
+              </select>
+              <div class="invalid-feedback" id="err-category"></div>
+            </div>
+
+            <!-- Dimensions (cm) -->
+            <div class="col-12">
+              <div class="p-3 rounded-3" style="background: var(--sp-bg); border: 1px solid var(--sp-border);">
+                <div class="fw-medium mb-2">Product Dimensions (bounding box in cm) <span class="text-danger">*</span></div>
+                <div class="row g-3">
+                  <div class="col-4">
+                    <label for="prod-length" class="form-label small fw-medium mb-1">Length (cm)</label>
+                    <input type="number" class="form-control" id="prod-length" name="length" min="0.1" max="200" step="0.1" placeholder="20" required />
+                    <div class="invalid-feedback" id="err-length"></div>
+                  </div>
+                  <div class="col-4">
+                    <label for="prod-width" class="form-label small fw-medium mb-1">Width (cm)</label>
+                    <input type="number" class="form-control" id="prod-width" name="width" min="0.1" max="200" step="0.1" placeholder="12" required />
+                    <div class="invalid-feedback" id="err-width"></div>
+                  </div>
+                  <div class="col-4">
+                    <label for="prod-height" class="form-label small fw-medium mb-1">Height (cm)</label>
+                    <input type="number" class="form-control" id="prod-height" name="height" min="0.1" max="200" step="0.1" placeholder="8" required />
+                    <div class="invalid-feedback" id="err-height"></div>
+                  </div>
+                </div>
+                <div class="form-text mt-2">Each dimension must be greater than 0 and up to 200 cm.</div>
+              </div>
+            </div>
+
+            <!-- Weight -->
+            <div class="col-sm-6 col-md-4">
+              <label for="prod-weight" class="form-label fw-medium">Weight (g) <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" id="prod-weight" name="weight" min="1" max="50000" step="1" placeholder="450" required />
+              <div class="form-text">Up to 50,000 g (50 kg).</div>
+              <div class="invalid-feedback" id="err-weight"></div>
+            </div>
+
+            <!-- Fragility -->
+            <div class="col-sm-6 col-md-4">
+              <label for="prod-fragility" class="form-label fw-medium">Fragility <span class="text-danger">*</span></label>
+              <select class="form-select" id="prod-fragility" name="fragility" required>
+                <option value="">Select fragility...</option>
+                <option value="low">Low (0.5 cm default padding)</option>
+                <option value="medium">Medium (1.0 cm default padding)</option>
+                <option value="high">High (2.0 cm default padding)</option>
+              </select>
+              <div class="invalid-feedback" id="err-fragility"></div>
+            </div>
+
+            <!-- Quantity -->
+            <div class="col-sm-6 col-md-4">
+              <label for="prod-quantity" class="form-label fw-medium">Quantity (units) <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" id="prod-quantity" name="quantity" min="1" max="100000" step="1" placeholder="500" required />
+              <div class="form-text">Whole number, 1 to 1,00,000.</div>
+              <div class="invalid-feedback" id="err-quantity"></div>
+            </div>
+
+            <!-- Budget (Optional) -->
+            <div class="col-sm-6 col-md-6">
+              <label for="prod-budget" class="form-label fw-medium">Total budget (₹) <span class="text-muted small">(optional)</span></label>
+              <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" class="form-control" id="prod-budget" name="budget" min="0" step="1" placeholder="e.g. 12000" />
+                <div class="invalid-feedback" id="err-budget"></div>
+              </div>
+              <div class="form-text">Used for budget warnings in the Cost Estimator (Phase 3).</div>
+            </div>
+
+            <!-- Brand Colour (Optional) -->
+            <div class="col-sm-6 col-md-6">
+              <label for="prod-brand-color-hex" class="form-label fw-medium">Brand colour <span class="text-muted small">(optional)</span></label>
+              <div class="input-group">
+                <input type="color" class="form-control form-control-color" id="prod-brand-color-picker" value="#137A45" aria-label="Pick brand colour" />
+                <input type="text" class="form-control" id="prod-brand-color-hex" name="brandColor" value="#137A45" maxlength="7" placeholder="#137A45" />
+                <div class="invalid-feedback" id="err-brandColor"></div>
+              </div>
+              <div class="form-text">Valid 6-digit hex value (e.g. #137A45).</div>
+            </div>
+          </div>
+
+          <div class="mt-4 d-flex flex-wrap gap-2 align-items-center">
+            <button type="submit" class="btn btn-sp-primary" id="save-details-btn">Validate &amp; Calculate Box Size →</button>
+            <span class="small text-muted" id="draft-saved-time"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================================================================
+           STEP 2 · MATERIAL SELECTION (Phase 3 — UI-05, FR-19 to FR-24)
+           ================================================================ -->
+      <section class="sp-card d-none" data-step-panel="2" aria-labelledby="step2-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 mb-1" id="step2-heading">Step 2 · Smart Material Selection</h2>
+            <p class="text-muted small mb-0">Ranked for <strong id="step2-product-name">—</strong> on suitability (35%), strength (25%), eco rating (25%), and cost (15%).</p>
+          </div>
+          <span class="badge-sp-green" id="step2-min-strength-badge">Min strength: —</span>
+        </div>
+
+        <!-- Food-contact caution banner (SRS FR-24) -->
+        <div id="food-caution-banner" class="sp-notice-warning mb-3 d-none" role="note">
+          <strong>Food-contact caution:</strong> For food products, always verify food-grade certification, food-safe inks, and inner liner compliance with your packaging supplier.
+        </div>
+
+        <!-- Weak material override warning (SRS FR-22) -->
+        <div id="weak-material-warning" class="alert alert-warning py-2 small d-none" role="alert"></div>
+
+        <!-- Ranked Material Cards Grid -->
+        <div id="material-cards-grid" class="row g-3"></div>
+        <p class="small text-muted mt-3 mb-0">Scores and ₹/m² rates are illustrative starting values. You can edit any rate in Step 6 (Cost Estimator) or override the recommendation above.</p>
+      </section>
+
+      <!-- ================================================================
+           STEP 3 · BOX SIZE & RSC FLAT-SHEET DIELINE (Phase 2 — UI-06)
+           ================================================================ -->
+      <section class="sp-card d-none" data-step-panel="3" aria-labelledby="step3-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 mb-1" id="step3-heading">Step 3 · Box Size &amp; Flat-Sheet Dieline</h2>
+            <p class="text-muted small mb-0">Calculated for <strong id="calc-product-summary">—</strong> (Regular Slotted Carton).</p>
+          </div>
+          <!-- Unit Toggle (SRS FR-31) -->
+          <div class="btn-group btn-group-sm" role="group" aria-label="Display units">
+            <input type="radio" class="btn-check" name="displayUnit" id="unit-cm" value="cm" checked />
+            <label class="btn btn-outline-success" for="unit-cm">cm</label>
+            <input type="radio" class="btn-check" name="displayUnit" id="unit-in" value="in" />
+            <label class="btn btn-outline-success" for="unit-in">inches</label>
+          </div>
+        </div>
+
+        <!-- Oversized Warning (UC-04) -->
+        <div id="calc-oversize-warning" class="sp-notice-warning mb-3 d-none" role="alert">
+          <strong>Large box detected:</strong> One or more calculated dimensions exceed 250 cm. Please double-check that your product measurements were entered in centimetres.
+        </div>
+
+        <!-- Adjustable Controls (FR-27) -->
+        <div class="row g-3 mb-4 p-3 rounded-3" style="background: var(--sp-bg); border: 1px solid var(--sp-border);">
+          <div class="col-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="calc-padding-range" class="form-label small fw-medium mb-0">Padding per side (cm)</label>
+              <button type="button" class="btn btn-link btn-sm p-0" id="reset-padding-btn">Reset default</button>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="range" class="form-range flex-grow-1" id="calc-padding-range" min="0" max="10" step="0.5" value="1" />
+              <input type="number" class="form-control form-control-sm" id="calc-padding-input" min="0" max="20" step="0.5" value="1" style="width: 78px;" aria-label="Padding per side in cm" />
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="calc-glue-flap" class="form-label small fw-medium mb-1">Glue flap (cm)</label>
+            <input type="number" class="form-control form-control-sm" id="calc-glue-flap" min="0" max="15" step="0.5" value="3" />
+          </div>
+          <div class="col-6 col-md-4">
+            <label for="calc-wastage" class="form-label small fw-medium mb-1">Wastage allowance (%)</label>
+            <input type="number" class="form-control form-control-sm" id="calc-wastage" min="0" max="50" step="1" value="10" />
+          </div>
+        </div>
+
+        <!-- Calculated Result Cards (BR-01 to BR-07) -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="sp-stat-card" style="background: var(--sp-bg);">
+              <div class="sp-stat-label">Inner Box Size (L × W × H)</div>
+              <div class="sp-stat-value fs-5 mt-2" id="res-box-size">—</div>
+              <div class="small text-muted mt-1" id="res-padding-note">—</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="sp-stat-card" style="background: var(--sp-green-soft); border-color: #B6E1CA;">
+              <div class="sp-stat-label">Flat Sheet (Length × Width)</div>
+              <div class="sp-stat-value fs-5 mt-2" id="res-sheet-size">—</div>
+              <div class="small text-muted mt-1">2×(L+W) + glue flap by W+H</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="sp-stat-card" style="background: var(--sp-blue-soft); border-color: #C2D9F5;">
+              <div class="sp-stat-label">Net Sheet Area</div>
+              <div class="sp-stat-value fs-5 mt-2" id="res-raw-area">—</div>
+              <div class="small text-muted mt-1" id="res-empty-space">—</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="sp-stat-card">
+              <div class="sp-stat-label">Material Area (+ wastage)</div>
+              <div class="sp-stat-value fs-5 mt-2 text-success" id="res-total-area">—</div>
+              <div class="small text-muted mt-1" id="res-wastage-note">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Labelled RSC Flat Dieline SVG (FR-30) -->
+        <div class="border rounded-3 p-3 bg-white">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 class="h6 mb-0">Flat-Layout RSC Dieline Diagram</h3>
+            <span class="badge-sp-blue">Auto-scaled</span>
+          </div>
+          <div id="dieline-container" class="w-100"></div>
+          <p class="small text-muted mb-0 mt-2">
+            Formulas treat box dimensions as internal size and ignore board thickness and crease allowances. Please confirm the final dieline with your packaging manufacturer.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           STEP 4 · AI DESIGN CONCEPTS (Phase 6 — UI-07, FR-32 to FR-38)
+           ================================================================ -->
+      <section class="sp-card d-none" data-step-panel="4" aria-labelledby="step4-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 mb-1" id="step4-heading">Step 4 · AI Design Concepts</h2>
+            <p class="text-muted small mb-0">Generate three structured packaging concepts (style, colours, tagline, layout) and apply one to your 3D box.</p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge-sp-blue d-none" id="ai-source-badge">—</span>
+            <button type="button" class="btn btn-sp-primary btn-sm" id="btn-generate-ai">Generate 3 Concepts</button>
+          </div>
+        </div>
+
+        <!-- Fallback notice (SRS FR-35, E-05) -->
+        <div id="ai-notice-banner" class="sp-notice-warning mb-3 d-none" role="status"></div>
+
+        <!-- Loading state -->
+        <div id="ai-loading-state" class="text-center py-5 d-none" role="status" aria-live="polite">
+          <div class="spinner-border text-success mb-2" aria-hidden="true"></div>
+          <div class="small text-muted">Generating packaging concepts via secure proxy...</div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="ai-empty-state" class="sp-empty-state py-4">
+          <p class="text-muted mb-2">Click <strong>Generate 3 Concepts</strong> to get tailored styles, colour palettes, taglines, and layouts.</p>
+          <p class="small text-muted mb-0">If the AI proxy is offline (such as on plain localhost), rule-based fallback concepts will appear automatically.</p>
+        </div>
+
+        <!-- Three Concept Cards -->
+        <div id="ai-concepts-grid" class="row g-3 d-none"></div>
+
+        <p class="small text-muted mt-3 mb-0">
+          Review any generated taglines or product claims before printing (AI or rule-based suggestions are for creative guidance only).
+        </p>
+      </section>
+
+      <!-- ================================================================
+           STEP 5 · INTERACTIVE 3D PREVIEW (Phase 4 — UI-08, FR-39 to FR-45)
+           ================================================================ -->
+      <section class="sp-card d-none" data-step-panel="5" aria-labelledby="step5-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 mb-1" id="step5-heading">Step 5 · Interactive 3D Preview</h2>
+            <p class="text-muted small mb-0">Proportional box for <strong id="preview3d-dims-label">—</strong>. Drag to rotate, scroll/pinch to zoom, or use the buttons below.</p>
+          </div>
+          <span class="badge-sp-blue">Three.js WebGL</span>
+        </div>
+
+        <div class="row g-4">
+          <!-- 3D Viewport -->
+          <div class="col-lg-8">
+            <div class="border rounded-3 p-2 bg-white">
+              <div id="preview3d-container" style="min-height: 380px; background: var(--sp-bg); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                <span class="text-muted small">Loading 3D preview...</span>
+              </div>
+              <!-- Camera Controls (FR-40, FR-44) -->
+              <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-3d-rot-left">↺ Rotate Left</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-3d-rot-right">↻ Rotate Right</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-3d-zoom-in">+ Zoom In</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-3d-zoom-out">− Zoom Out</button>
+                <button type="button" class="btn btn-sp-outline btn-sm" id="btn-3d-reset">Reset View</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customisation Panel (FR-41, FR-42, FR-43) -->
+          <div class="col-lg-4">
+            <div class="p-3 rounded-3 h-100" style="background: var(--sp-bg); border: 1px solid var(--sp-border);">
+              <h3 class="h6 mb-3">Customise Box</h3>
+
+              <div class="mb-3">
+                <label for="preview-color-input" class="form-label small fw-medium mb-1">Box colour</label>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <input type="color" class="form-control form-control-color" id="preview-color-input" value="#C8A57A" />
+                  <input type="text" class="form-control form-control-sm" id="preview-color-hex" value="#C8A57A" maxlength="7" aria-label="Box colour hex code" />
+                </div>
+                <div class="d-flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-sm border" style="background:#C8A57A; width:28px; height:28px;" data-color-swatch="#C8A57A" aria-label="Kraft tan swatch"></button>
+                  <button type="button" class="btn btn-sm border" style="background:#137A45; width:28px; height:28px;" data-color-swatch="#137A45" aria-label="Brand green swatch"></button>
+                  <button type="button" class="btn btn-sm border" style="background:#1D6FD1; width:28px; height:28px;" data-color-swatch="#1D6FD1" aria-label="Brand blue swatch"></button>
+                  <button type="button" class="btn btn-sm border" style="background:#FFFFFF; width:28px; height:28px;" data-color-swatch="#FFFFFF" aria-label="White swatch"></button>
+                  <button type="button" class="btn btn-sm border" style="background:#14251D; width:28px; height:28px;" data-color-swatch="#14251D" aria-label="Charcoal swatch"></button>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="preview-title-input" class="form-label small fw-medium mb-1">Front label text</label>
+                <input type="text" class="form-control form-control-sm" id="preview-title-input" maxlength="36" placeholder="e.g. Organic Honey" />
+              </div>
+
+              <div class="mb-3">
+                <label for="preview-tagline-input" class="form-label small fw-medium mb-1">Tagline <span class="text-muted">(optional)</span></label>
+                <input type="text" class="form-control form-control-sm" id="preview-tagline-input" maxlength="56" placeholder="e.g. Pure from the hive" />
+              </div>
+
+              <div class="mb-3">
+                <label for="preview-logo-input" class="form-label small fw-medium mb-1">Upload logo (PNG/JPG, max 2 MB)</label>
+                <input type="file" class="form-control form-control-sm" id="preview-logo-input" accept="image/png,image/jpeg" />
+                <div class="invalid-feedback" id="preview-logo-error"></div>
+                <button type="button" class="btn btn-link btn-sm text-danger p-0 mt-1 d-none" id="preview-logo-remove">Remove uploaded logo</button>
+              </div>
+
+              <p class="small text-muted mb-0">Logos are resized automatically before saving in browser storage.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           STEP 6 · COST ESTIMATE & ECO REPORT (Phase 3 — UI-09)
+           ================================================================ -->
+      <section class="sp-card d-none" data-step-panel="6" aria-labelledby="step6-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h5 mb-1" id="step6-heading">Step 6 · Cost Estimate &amp; Eco Report</h2>
+            <p class="text-muted small mb-0">All figures below are <strong>estimates in ₹</strong> for <strong id="cost-summary-label">—</strong>. Edit any rate to recalculate instantly.</p>
+          </div>
+          <span class="badge-sp-blue">Estimate only</span>
+        </div>
+
+        <!-- Budget Exceeded Warning (SRS FR-49, TC-15) -->
+        <div id="budget-warning-banner" class="alert alert-danger py-2 small d-none" role="alert"></div>
+
+        <!-- Editable Cost Rates (SRS FR-48) -->
+        <div class="row g-3 mb-4 p-3 rounded-3" style="background: var(--sp-bg); border: 1px solid var(--sp-border);">
+          <div class="col-6 col-md-3">
+            <label for="rate-material" class="form-label small fw-medium mb-1">Material rate (₹/m²)</label>
+            <input type="number" class="form-control form-control-sm" id="rate-material" min="0" step="1" value="40" />
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="rate-printing" class="form-label small fw-medium mb-1">Printing (₹/unit)</label>
+            <input type="number" class="form-control form-control-sm" id="rate-printing" min="0" step="0.5" value="4" />
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="rate-labour" class="form-label small fw-medium mb-1">Labour (₹/unit)</label>
+            <input type="number" class="form-control form-control-sm" id="rate-labour" min="0" step="0.5" value="3" />
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="rate-setup" class="form-label small fw-medium mb-1">Setup cost (₹ total)</label>
+            <input type="number" class="form-control form-control-sm" id="rate-setup" min="0" step="50" value="1500" />
+          </div>
+        </div>
+
+        <!-- Cost Summary Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="sp-stat-card" style="background: var(--sp-bg);">
+              <div class="sp-stat-label">Material Cost / unit (est.)</div>
+              <div class="sp-stat-value fs-4 mt-1" id="cost-material-unit">₹0.00</div>
+              <div class="small text-muted" id="cost-area-note">—</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="sp-stat-card" style="background: var(--sp-bg);">
+              <div class="sp-stat-label">Print + Labour + Setup / unit</div>
+              <div class="sp-stat-value fs-4 mt-1" id="cost-other-unit">₹0.00</div>
+              <div class="small text-muted" id="cost-setup-note">—</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="sp-stat-card" style="background: var(--sp-green-soft); border-color: #B6E1CA;">
+              <div class="sp-stat-label">Estimated Unit Cost</div>
+              <div class="sp-stat-value fs-3 mt-1 text-success" id="cost-unit-total">₹0.00</div>
+              <div class="small text-muted">Per box (estimate)</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="sp-stat-card" style="background: var(--sp-blue-soft); border-color: #C2D9F5;">
+              <div class="sp-stat-label">Estimated Total Cost</div>
+              <div class="sp-stat-value fs-3 mt-1 text-primary" id="cost-grand-total">₹0</div>
+              <div class="small text-muted" id="cost-qty-note">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Material Cost Comparison Table (SRS FR-51) -->
+        <div class="mb-4">
+          <h3 class="h6 mb-2">Material Cost Comparison (Estimated)</h3>
+          <div class="table-responsive border rounded-3 bg-white">
+            <table class="table table-sm table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Material</th>
+                  <th class="text-end">Rate (₹/m²)</th>
+                  <th class="text-end">Eco</th>
+                  <th class="text-end">Unit Cost (est.)</th>
+                  <th class="text-end">Total Cost (est.)</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody id="cost-compare-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Eco Score & Sustainability Suggestions (SRS FR-52 to FR-56) -->
+        <div class="border rounded-3 p-3 p-lg-4 mb-4" style="background: linear-gradient(120deg, var(--sp-green-soft), #FFFFFF);">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-4 text-center text-md-start">
+              <div class="small fw-semibold text-success text-uppercase">Eco Score</div>
+              <div class="display-6 fw-bold font-heading mb-0" id="eco-score-value">—</div>
+              <span class="badge-sp-green mt-1 d-inline-block" id="eco-score-label">—</span>
+              <div class="small text-muted mt-2" id="eco-formula-text"></div>
+            </div>
+            <div class="col-md-8">
+              <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                  <div class="p-2 px-3 bg-white rounded-3 border h-100">
+                    <div class="small text-muted">Material saved vs 3 cm padded baseline</div>
+                    <div class="fw-bold font-heading text-success" id="eco-material-saved">—</div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="p-2 px-3 bg-white rounded-3 border h-100">
+                    <div class="small text-muted">Greener suitable alternative</div>
+                    <div class="fw-semibold small" id="eco-greener-alt">—</div>
+                  </div>
+                </div>
+              </div>
+              <div class="small fw-semibold mb-1">Recycling &amp; Waste-Reduction Tips</div>
+              <ul class="small text-muted mb-2 ps-3" id="eco-tips-list"></ul>
+              <p class="small text-muted mb-0 fst-italic" id="eco-disclaimer"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Actions (Phase 7 — FR-61 to FR-64) -->
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sp-outline btn-sm" id="btn-export-png">Download PNG Preview</button>
+          <button type="button" class="btn btn-sp-outline btn-sm" id="btn-export-svg">Download SVG Dieline</button>
+          <button type="button" class="btn btn-sp-blue btn-sm" id="btn-export-pdf">Download PDF Report</button>
+        </div>
+      </section>
+
+      <!-- Wizard Navigation Buttons -->
+      <div class="d-flex justify-content-between align-items-center mt-4">
+        <button type="button" class="btn btn-sp-outline" id="wizard-prev-btn" disabled>← Previous</button>
+        <span class="small text-muted" id="wizard-step-label">Step 1 of 6</span>
+        <button type="button" class="btn btn-sp-primary" id="wizard-next-btn">Next step →</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="sp-toast-container" class="sp-toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

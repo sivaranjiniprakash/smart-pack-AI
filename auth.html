@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in / Sign up – Smart Pack AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body data-page="auth">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar sp-navbar" aria-label="Authentication navigation">
+    <div class="container">
+      <a class="sp-brand" href="index.html">
+        <span class="sp-brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+          </svg>
+        </span>
+        <span>Smart Pack AI</span>
+      </a>
+      <a href="index.html" class="btn btn-sp-outline btn-sm">Back to home</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+        <div class="sp-card p-4">
+          <h1 class="h3 text-center mb-1">Welcome to Smart Pack AI</h1>
+          <p class="text-muted text-center small mb-3">Sign in or create a local profile to manage your packaging projects.</p>
+
+          <!-- Mandatory Demo Notice (SRS FR-07, SEC-04) -->
+          <div class="sp-notice-demo mb-4" role="note">
+            <strong>Demo mode (Version 1):</strong> Accounts are stored only in this browser using <code>localStorage</code> and do not provide production security.
+          </div>
+
+          <!-- Login / Signup Tabs -->
+          <ul class="nav nav-pills nav-fill mb-4" id="authTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-semibold" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-pane" type="button" role="tab" aria-controls="login-pane" aria-selected="true">Log in</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="signup-tab" data-bs-toggle="pill" data-bs-target="#signup-pane" type="button" role="tab" aria-controls="signup-pane" aria-selected="false">Sign up</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Log in Form -->
+            <div class="tab-pane fade show active" id="login-pane" role="tabpanel" aria-labelledby="login-tab">
+              <form id="login-form" novalidate>
+                <div class="mb-3">
+                  <label for="login-email" class="form-label fw-medium">Email address</label>
+                  <input type="email" class="form-control" id="login-email" placeholder="you@example.com" autocomplete="email" required />
+                  <div class="invalid-feedback" id="login-email-error"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="login-password" class="form-label fw-medium">Password</label>
+                  <input type="password" class="form-control" id="login-password" placeholder="Enter password" autocomplete="current-password" required />
+                  <div class="invalid-feedback" id="login-password-error"></div>
+                </div>
+                <div id="login-form-alert" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <button type="submit" class="btn btn-sp-primary w-100">Log in (Demo)</button>
+              </form>
+            </div>
+
+            <!-- Sign up Form -->
+            <div class="tab-pane fade" id="signup-pane" role="tabpanel" aria-labelledby="signup-tab">
+              <form id="signup-form" novalidate>
+                <div class="mb-3">
+                  <label for="signup-name" class="form-label fw-medium">Full name</label>
+                  <input type="text" class="form-control" id="signup-name" placeholder="e.g. Ananya Sharma" autocomplete="name" required />
+                  <div class="invalid-feedback" id="signup-name-error"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="signup-email" class="form-label fw-medium">Email address</label>
+                  <input type="email" class="form-control" id="signup-email" placeholder="you@example.com" autocomplete="email" required />
+                  <div class="invalid-feedback" id="signup-email-error"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="signup-password" class="form-label fw-medium">Password <span class="text-muted small">(min 8 characters)</span></label>
+                  <input type="password" class="form-control" id="signup-password" placeholder="At least 8 characters" autocomplete="new-password" required />
+                  <div class="invalid-feedback" id="signup-password-error"></div>
+                </div>
+                <div id="signup-form-alert" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <button type="submit" class="btn btn-sp-primary w-100">Create demo account</button>
+              </form>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+          <div class="text-center">
+            <p class="small text-muted mb-2">Want to explore the Phase 1 layout right away?</p>
+            <a href="dashboard.html" class="btn btn-sp-blue btn-sm px-3">Continue to Dashboard Preview</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="sp-toast-container" class="sp-toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
